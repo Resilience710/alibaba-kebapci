@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --charcoal: #1A1A1A;
+  --terracotta: #CC5500;
+  --terracotta-light: #E8763A;
+  --cream: #F5F0E8;
+  --cream-dark: #E8E0D0;
+  --wood: #8B6914;
+  --gold: #D4A853;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--charcoal);
+    color: var(--cream);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-terracotta hover:bg-terracotta-light text-cream font-medium px-8 py-3 transition-all duration-300 uppercase tracking-widest text-xs cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply border border-cream text-cream hover:bg-cream font-medium px-8 py-3 transition-all duration-300 uppercase tracking-widest text-xs cursor-pointer;
+  }
+
+  .btn-outline:hover {
+    color: var(--charcoal);
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl text-cream leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-terracotta uppercase tracking-[0.35em] text-xs font-medium mb-3 block;
+  }
+
+  .section-divider {
+    @apply w-16 h-px bg-terracotta mx-auto mt-5 mb-10;
+  }
+
+  /* ── Extended: Glass Card ── */
+  .glass-card {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 240, 232, 0.08);
+  }
+
+  /* ── Extended: Premium Card ── */
+  .premium-card {
+    @apply border border-cream/10 bg-charcoal-800 transition-all duration-500;
+  }
+
+  .premium-card:hover {
+    border-color: rgba(204, 85, 0, 0.35);
+    box-shadow: 0 8px 32px rgba(204, 85, 0, 0.08), 0 0 0 1px rgba(204, 85, 0, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Grill-line texture overlay ── */
+.grill-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(204, 85, 0, 0.025) 28px,
+      rgba(204, 85, 0, 0.025) 29px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 28px,
+      rgba(204, 85, 0, 0.025) 28px,
+      rgba(204, 85, 0, 0.025) 29px
+    );
+}
+
+/* ── Hero Slow Zoom Animation ── */
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+.hero-zoom {
+  animation: slowZoom 20s ease-out forwards;
+}
+
+/* ── Subtle Float Animation ── */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Shimmer effect for premium elements ── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer-gold {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 168, 83, 0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ── Parallax scroll hint line ── */
+@keyframes scrollPulse {
+  0%, 100% {
+    opacity: 0.4;
+    height: 40px;
+  }
+  50% {
+    opacity: 0.8;
+    height: 56px;
+  }
+}
+
+.scroll-cue-line {
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CC5500;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E8763A;
+}
+
+/* ── Line-clamp ── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Smooth image loading ── */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded,
+img:not([loading]) {
+  opacity: 1;
+}
+
+/* ── Noise texture overlay ── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Golden accent border ── */
+.border-gold-accent {
+  border-image: linear-gradient(to right, transparent, rgba(212, 168, 83, 0.4), transparent) 1;
+}
